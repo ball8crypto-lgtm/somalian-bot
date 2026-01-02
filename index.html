@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somalian AI - Advanced LLM Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-black: #0a0a0a;
+            --secondary-black: #151515;
+            --tertiary-black: #1a1a1a;
+            --accent-green: #00ff41;
+            --accent-cyan: #00ffff;
+            --accent-purple: #bf00ff;
+            --text-primary: #e0e0e0;
+            --text-secondary: #909090;
+            --border-glow: rgba(0, 255, 65, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--primary-black);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* Animated grid background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridScroll 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gridScroll {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Noise texture overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            border-bottom: 2px solid var(--accent-green);
+            padding-bottom: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-glyph {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            text-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--accent-cyan);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .x-handle {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--secondary-black);
+            border: 1px solid var(--accent-green);
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-size: 1rem;
+            color: var(--accent-green);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+        }
+
+        .x-handle:hover {
+            background: var(--accent-green);
+            color: var(--primary-black);
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .panel {
+            background: var(--secondary-black);
+            border: 1px solid var(--border-glow);
+            border-radius: 8px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out backwards;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.1);
+        }
+
+        .panel:nth-child(1) { animation-delay: 0.1s; }
+        .panel:nth-child(2) { animation-delay: 0.2s; }
+        .panel:nth-child(3) { animation-delay: 0.3s; }
+        .panel:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--accent-green), 
+                transparent
+            );
+            animation: scanline 3s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 255, 65, 0.2);
+        }
+
+        .panel-icon {
+            font-size: 2rem;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .panel h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .panel p {
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Terminal Section */
+        .terminal-section {
+            grid-column: 1 / -1;
+            background: #000000;
+            border: 2px solid var(--accent-green);
+            border-radius: 8px;
+            padding: 0;
+            box-shadow: 0 0 50px rgba(0, 255, 65, 0.3);
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .terminal-header {
+            background: var(--tertiary-black);
+            padding: 0.75rem 1.5rem;
+            border-bottom: 1px solid var(--accent-green);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        .dot-red { background: #ff5555; animation-delay: 0s; }
+        .dot-yellow { background: #ffff55; animation-delay: 0.3s; }
+        .dot-green { background: #55ff55; animation-delay: 0.6s; }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .terminal-title {
+            margin-left: auto;
+            font-size: 0.9rem;
+            color: var(--accent-green);
+        }
+
+        .terminal-body {
+            padding: 2rem;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .terminal-line {
+            display: flex;
+            margin-bottom: 0.5rem;
+            animation: typewriter 0.5s steps(40) backwards;
+        }
+
+        .terminal-line:nth-child(1) { animation-delay: 0.6s; }
+        .terminal-line:nth-child(2) { animation-delay: 0.9s; }
+        .terminal-line:nth-child(3) { animation-delay: 1.2s; }
+        .terminal-line:nth-child(4) { animation-delay: 1.5s; }
+        .terminal-line:nth-child(5) { animation-delay: 1.8s; }
+        .terminal-line:nth-child(6) { animation-delay: 2.1s; }
+
+        @keyframes typewriter {
+            from {
+                width: 0;
+                opacity: 0;
+            }
+            to {
+                width: 100%;
+                opacity: 1;
+            }
+        }
+
+        .terminal-prompt {
+            color: var(--accent-green);
+            margin-right: 1rem;
+        }
+
+        .terminal-command {
+            color: var(--accent-cyan);
+        }
+
+        .terminal-output {
+            color: var(--text-secondary);
+        }
+
+        .terminal-cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background: var(--accent-green);
+            animation: cursorBlink 1s step-end infinite;
+            margin-left: 4px;
+        }
+
+        @keyframes cursorBlink {
+            50% { opacity: 0; }
+        }
+
+        /* Capabilities Grid */
+        .capabilities {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .capability-card {
+            background: var(--tertiary-black);
+            border: 1px solid rgba(0, 255, 65, 0.2);
+            border-radius: 6px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: fadeInUp 1s ease-out backwards;
+        }
+
+        .capability-card:nth-child(1) { animation-delay: 0.6s; }
+        .capability-card:nth-child(2) { animation-delay: 0.7s; }
+        .capability-card:nth-child(3) { animation-delay: 0.8s; }
+        .capability-card:nth-child(4) { animation-delay: 0.9s; }
+
+        .capability-card:hover {
+            border-color: var(--accent-green);
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .capability-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .capability-card ul {
+            list-style: none;
+        }
+
+        .capability-card li {
+            color: var(--text-secondary);
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .capability-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            background: var(--secondary-black);
+            border: 2px solid var(--accent-purple);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 0 40px rgba(191, 0, 255, 0.2);
+            animation: fadeInUp 1s ease-out 1s backwards;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent-purple);
+            text-shadow: 0 0 20px rgba(191, 0, 255, 0.5);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(0, 255, 65, 0.3);
+            margin-top: 3rem;
+            animation: fadeInUp 1s ease-out 1.2s backwards;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .somaliscan-link {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .somaliscan-link:hover {
+            color: var(--accent-green);
+            border-bottom-color: var(--accent-green);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .logo-glyph {
+                font-size: 3rem;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .x-handle {
+                position: static;
+                display: inline-block;
+                margin-top: 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .capabilities {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-section">
+                <div class="logo-glyph">⬡</div>
+                <div>
+                    <h1>Somalian AI</h1>
+                    <p class="tagline">Advanced LLM Intelligence</p>
+                </div>
+            </div>
+            <a href="https://x.com/somalianbot" class="x-handle" target="_blank">@somalianbot</a>
+        </header>
+
+        <div class="main-grid">
+            <div class="panel">
+                <div class="panel-header">
+                    <span class="panel-icon">◈</span>
+                    <h2>System Overview</h2>
+                </div>
+                <p>Somalian AI is a specialized Large Language Model trained on comprehensive financial and regulatory datasets. Our neural architecture enables deep analysis of complex financial structures, loan programs, and corporate entities.</p>
+                <p>Operating at the intersection of natural language processing and financial intelligence, Somalian AI provides unprecedented access to business insights.</p>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <span class="panel-icon">⬢</span>
+                    <h2>Data Integration</h2>
+                </div>
+                <p>Real-time synchronization with <strong style="color: var(--accent-green);">somaliscan.com</strong> enables instant query resolution across millions of financial records, including PPP loan data, daycare facilities, business registrations, and corporate filings.</p>
+                <p>Our distributed architecture processes queries with sub-second latency while maintaining data integrity and accuracy.</p>
+            </div>
+
+            <div class="terminal-section">
+                <div class="terminal-header">
+                    <span class="terminal-dot dot-red"></span>
+                    <span class="terminal-dot dot-yellow"></span>
+                    <span class="terminal-dot dot-green"></span>
+                    <span class="terminal-title">somalian-ai-terminal v4.2.1</span>
+                </div>
+                <div class="terminal-body">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-command">somalian query --subject "daycare ppp loans" --limit 10</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-output">→ Initializing neural pathways...</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-output">→ Scanning somaliscan.com database...</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-output">→ Processing 127,482 PPP loan records...</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-output">→ Cross-referencing daycare facilities...</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-output">✓ Results compiled | Response time: 847ms<span class="terminal-cursor"></span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="capabilities">
+                <div class="capability-card">
+                    <h3>PPP Loan Analysis</h3>
+                    <ul>
+                        <li>Paycheck Protection Program data</li>
+                        <li>Loan amount breakdowns</li>
+                        <li>Forgiveness status tracking</li>
+                        <li>Recipient entity details</li>
+                        <li>Industry sector analysis</li>
+                    </ul>
+                </div>
+
+                <div class="capability-card">
+                    <h3>Daycare Intelligence</h3>
+                    <ul>
+                        <li>Licensed facility databases</li>
+                        <li>Inspection records</li>
+                        <li>Capacity and enrollment data</li>
+                        <li>Compliance history</li>
+                        <li>Geographic distribution</li>
+                    </ul>
+                </div>
+
+                <div class="capability-card">
+                    <h3>Business Registry</h3>
+                    <ul>
+                        <li>Corporate entity lookups</li>
+                        <li>Registration histories</li>
+                        <li>Officer and agent data</li>
+                        <li>Business classifications</li>
+                        <li>Status verification</li>
+                    </ul>
+                </div>
+
+                <div class="capability-card">
+                    <h3>Financial Insights</h3>
+                    <ul>
+                        <li>Grant and funding analysis</li>
+                        <li>Tax incentive programs</li>
+                        <li>Economic development data</li>
+                        <li>Industry trends</li>
+                        <li>Comparative metrics</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="stat-value">∞</span>
+                    <span class="stat-label">Queries Processed</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">24/7</span>
+                    <span class="stat-label">System Uptime</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">&lt;1s</span>
+                    <span class="stat-label">Avg Response</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">100%</span>
+                    <span class="stat-label">Accuracy Rate</span>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by advanced neural architectures | Data sourced from <a href="https://somaliscan.com" class="somaliscan-link" target="_blank">somaliscan.com</a></p>
+            <p style="margin-top: 1rem; font-size: 0.8rem;">© 2025 Somalian AI | All systems operational</p>
+        </footer>
+    </div>
+</body>
+</html>
